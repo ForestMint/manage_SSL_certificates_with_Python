@@ -1,0 +1,14 @@
+These two errors:
+
+requests.exceptions.SSLError: ... Basic Constraints of CA cert not marked critical
+
+urllib.error.URLError: ... unable to get local issuer certificate
+
+are both SSL certificate verification errors, but they have different causes and come from different libraries.
+
+🔍 Summary of the Differences
+Aspect	requests.exceptions.SSLError	urllib.error.URLError
+Library	requests (3rd-party, built on top of urllib3)	urllib (built-in Python standard library)
+Underlying Cause	Certificate is present but invalid due to non-critical Basic Constraints	Certificate chain is incomplete or missing CA cert
+Error Focus	Problem with the certificate's content (e.g., structure, flags)	Problem with verifying the certificate chain (e.g., missing trusted root CA)
+Error Detail	Basic Constraints of CA cert not marked critical
